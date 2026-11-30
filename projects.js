@@ -883,7 +883,7 @@ const projects = [
         }
       ],
       [
-        "01 / Neve o non neve?",
+        "01 / Snow or No Snow?",
         "Two separated groups explore the effects of climate change on mountain tourism. I structured progression so that solving puzzles unlocks increasingly effective communication methods: a telegraph, then walkie-talkies, before the groups reunite. Communication is both a reward and a gameplay mechanic.",
         {
           "media": [
@@ -895,7 +895,7 @@ const projects = [
         }
       ],
       [
-        "02 / Rifiuti o risorse?",
+        "02 / Waste or Resources?",
         "The experience explores waste, recycling and pollution. In one activity, players use UV analysers to investigate microplastic contamination across physical ecosystem dioramas. Another puzzle originally required assembling equipment for a grappling-hook interaction, but we changed it because the initial complexity was unsuitable for the age group.",
         {
           "media": [
@@ -907,7 +907,7 @@ const projects = [
         }
       ],
       [
-        "03 / Una montagna affollata",
+        "03 / A Crowded Mountain",
         "The escape box explores the impact of uncontrolled mountain tourism. Players use a physical board and coloured threads representing transport options to plan journeys that account for passenger capacity and environmental impact. A tablet supports the activity and provides feedback.",
         {
           "media": [
@@ -923,7 +923,7 @@ const projects = [
         }
       ],
       [
-        "04 / Un disastro evitabile?",
+        "04 / An Avoidable Disaster?",
         "To explore hydrogeological risk, players combine physical materials and tablet-based interactions. A domino-style model illustrates the role of vegetation in soil stability, while a simulated surveying activity introduces tools such as the georadar. The design turns scientific concepts into observable interactions.",
         {
           "media": [
