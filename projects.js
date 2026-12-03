@@ -151,7 +151,6 @@ const projects = [
         "90% positive (31)"
       ]
     ],
-    "note": "Steam review snapshot checked 29 November 2026 (31 reviews); rating may change. Playtime and playtest participation are approximate.",
     "sections": [
       [
         "Gameplay & systems design",
