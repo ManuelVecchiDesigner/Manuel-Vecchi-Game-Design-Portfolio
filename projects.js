@@ -95,7 +95,9 @@ const projects = [
         "https://gamesinitaly.it/listing/necrologium/"
       ]
     ],
-    "video": "assets/necrologium-trailer.mp4",
+    "video": "assets/necrologium-trailer-web.mp4",
+    "videoPoster": "assets/necrologium.webp",
+    "videoPreload": "metadata",
     "title": "Necrologium",
     "category": "Video games",
     "type": "Commercial release / PC",
