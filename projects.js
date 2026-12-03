@@ -81,6 +81,7 @@ const profile = {
   },
   "portrait": "assets/manuel-portrait.webp"
 };
+
 const projects = [
   {
     "id": "necrologium",
@@ -113,50 +114,50 @@ const projects = [
       "Leadership",
       "UX"
     ],
-    "summary": "A diegetic investigative adventure exploring violence against women through deduction, tactile interaction and interconnected gameplay systems.",
+    "summary": "A diegetic investigative adventure combining autopsy, alchemy and occult deduction to explore violence against women.",
     "facts": [
       [
         "Development",
         "18 months"
       ],
       [
-        "Team",
+        "Team directed",
         "10 part-time developers"
       ],
       [
-        "Engine",
-        "Unity"
+        "Cases designed & implemented",
+        "7"
+      ],
+      [
+        "Playtest participants",
+        "Dozens (~100)"
+      ],
+      [
+        "Average playtime",
+        "~2h / 3h experience"
       ],
       [
         "Recognition",
         "IVGA 2026 nominee"
       ],
       [
-        "Reviews",
+        "Engine",
+        "Unity"
+      ],
+      [
+        "Steam reviews",
         "90% positive (31)"
       ]
     ],
-    "note": "Steam review snapshot checked 29 November 2026; 31 user reviews. Rating may change.",
+    "note": "Steam review snapshot checked 29 November 2026 (31 reviews); rating may change. Playtime and playtest participation are approximate.",
     "sections": [
       [
-        "Design vision",
-        "Necrologium began with my need to address violence against women in a personal way. I wanted players to feel anger and disgust at the facts they uncovered, while still being driven forward by intrigue and curiosity as the larger mystery became clearer. Inspired by The Room’s tactile interaction and Return of the Obra Dinn’s narrative fascination, I pushed the project toward a fully diegetic investigative experience with very little traditional UI.",
-        {
-          "media": [
-            [
-              "assets/necrologium-room.webp",
-              "Explorable autopsy room from the released game."
-            ],
-            [
-              "assets/necrologium-autopsy.webp",
-              "Autopsy scene: evidence gathering is framed as a direct, diegetic interaction."
-            ]
-          ]
-        }
-      ],
-      [
-        "Reworking the core loop",
-        "The initial three-area structure — autopsy, daguerreotype chamber and investigation board — allowed too much trial and error. Players could brute-force the photograph step without truly reasoning through the clues. I introduced the laboratory as a fourth area: players now had to craft reagents and use them to develop the daguerreotype, making random attempts inefficient. The flow became clearer and more meaningful: gather raw evidence, interpret it, process it, then connect it on the board.",
+        "Gameplay & systems design",
+        [
+          "Co-designed all gameplay mechanics as part of a two-person design team, connecting four investigative areas into a coherent diegetic experience.",
+          "Introduced an alchemy laboratory to reduce brute-force solutions. After the redesign, playtesters read clues more carefully and relied less on random attempts.",
+          "Balanced complexity through repeated playtests, introducing tools gradually and combining familiar mechanics to avoid frustration."
+        ],
         {
           "diagram": {
             "label": "CORE LOOP / BEFORE & AFTER",
@@ -186,9 +187,23 @@ const projects = [
         }
       ],
       [
-        "Cases structure & final-case design",
-        "I structured each case by starting from the intended discovery, then reverse-engineering the clues needed to reach it. Simpler cases introduced tools and mechanics; later ones recombined familiar elements in more demanding ways. This logic also shaped the narrative network connecting victims, perpetrators and the red-haired girl. For the finale, I designed a dependency structure where multiple previous threads and tarot-linked clues converged into the final revelation.",
+        "Case design & narrative",
+        [
+          "Designed and implemented seven complete investigative cases, owning their narrative structure, puzzle logic, progression and in-engine interactions.",
+          "Worked backwards from each intended discovery, distributing evidence across bodies, environments and narrative clues. Designed the final case around converging dependencies and tarot-linked clues.",
+          "Connected the victims’ stories to the red-haired girl and Lilith, using player actions to reinforce the game’s themes of abuse and revenge."
+        ],
         {
+          "diagram": {
+            "label": "BACKWARD PUZZLE DESIGN",
+            "after": [
+              "Define mechanic",
+              "Define solution",
+              "Reverse-engineer clues",
+              "Distribute evidence",
+              "Playtest & iterate"
+            ]
+          },
           "media": [
             [
               "assets/necrologium-cases.webp",
@@ -197,13 +212,77 @@ const projects = [
             [
               "assets/necrologium-finalcase.webp",
               "Final-case design diagram connecting characters, clue objects, tarot outcomes and the final mask reveal."
+            ],
+            [
+              "assets/necrologium-room.webp",
+              "Explorable autopsy room from the released game."
+            ],
+            [
+              "assets/necrologium-autopsy.webp",
+              "Autopsy scene: evidence gathering is framed as a direct, diegetic interaction."
             ]
           ]
         }
       ],
       [
-        "Diegetic UX & onboarding",
-        "In Necrologium, failure should never come from not understanding the interface. There is no losing condition and interactions are introduced one mechanic at a time, allowing players to learn through calm experimentation before the game asks them to combine systems. Playtests revealed that some players struggled to connect laboratory ingredients to causes of death, so we improved the visibility of the potion book and clarified several ingredient descriptions while preserving the diegetic presentation.",
+        "Technical design & implementation",
+        [
+          "Designed the requirements for a custom Behaviour Tree Editor, collaborating step by step with programmers through GDD specifications and technical calls.",
+          "Used the tool to implement dialogues, animations, interactions, dossier entries and object unlocks. Both designers could author gameplay independently while programmers focused on the backend.",
+          "Implemented mouse-driven scalpel interactions using spline-based animations, linking player input to animated responses on character models."
+        ],
+        {
+          "diagram": {
+            "label": "DESIGNER-FACING TOOL / CONCEPTUAL",
+            "after": [
+              "Design requirements",
+              "Programmer-built nodes",
+              "Designer-authored behaviour trees",
+              "In-game content"
+            ],
+            "note": "Two designers could implement gameplay independently."
+          },
+          "media": [
+            [
+              "assets/necrologium-behaviour-tree.png",
+              "Original Unity Behaviour Tree Editor: an interaction sequence connects player control, movement, dialogue and dossier unlocking. Click to inspect the full screenshot."
+            ]
+          ],
+          "video": {
+            "src": "assets/necrologium-scalpel.mp4",
+            "label": "IMPLEMENTATION IN ACTION / MOUSE-DRIVEN SCALPEL",
+            "notice": "Fictional autopsy imagery."
+          }
+        }
+      ],
+      [
+        "Direction & production",
+        [
+          "Directed ten part-time developers over 18 months, aligning department leads with project goals and coordinating work through HacknPlan.",
+          "Co-authored and maintained the GDD with the other designer, linking production tasks to design specifications and clarifying new features in calls.",
+          "Reduced scope from 12 to 7 cases to preserve pacing, production feasibility and team well-being.",
+          "Reviewed deliverables directly in Unity and provided targeted feedback to keep implementation aligned with the design."
+        ],
+        {
+          "diagram": {
+            "label": "SCOPE MANAGEMENT",
+            "after": [
+              "7 complete cases"
+            ],
+            "note": "Scope reduction protected pacing and production feasibility.",
+            "before": [
+              "12 planned cases"
+            ]
+          }
+        }
+      ],
+      [
+        "Playtesting & iteration",
+        [
+          "Conducted dozens of playtest sessions, reaching dozens of participants (approximately 100 overall) across private sessions, Steam beta builds and gaming events.",
+          "Collected feedback through direct observation, notes, questionnaires and post-session interviews; used findings to refine difficulty, onboarding and puzzle readability.",
+          "Clarified potion-book visibility and ingredient descriptions when players struggled to connect ingredients to causes of death, preserving the diegetic interface."
+        ],
         {
           "media": [
             [
@@ -222,50 +301,12 @@ const projects = [
         }
       ],
       [
-        "Puzzle design & progression",
-        "I designed cases by identifying which mechanic had to be introduced or expanded, then working backwards from the intended deduction. Clues were distributed across the body, the environment and the wider narrative context. Playtesting validated whether the intended reasoning was intuitive. The core loop stays fresh because the game keeps introducing new variations and the full experience is scoped to around three hours, short enough to avoid exhaustion while still allowing escalation.",
-        {
-          "diagram": {
-            "label": "BACKWARD PUZZLE DESIGN",
-            "after": [
-              "Define mechanic",
-              "Define solution",
-              "Reverse-engineer clues",
-              "Distribute evidence",
-              "Playtest & iterate"
-            ]
-          }
-        }
-      ],
-      [
-        "Technical design",
-        "To let designers implement content without depending on programmers for every change, I designed the requirements for an event-tree-based tool built by our programmers. Through it, we could author dialogue, camera transitions, interactions and scene changes directly. Each gameplay area had dedicated scripts based on our documentation, while the event tree acted as the layer connecting design intent to in-game behaviour.",
-        {
-          "diagram": {
-            "label": "DESIGNER-FACING TOOL / CONCEPTUAL",
-            "after": [
-              "Designer",
-              "Event tree",
-              "Gameplay scripts",
-              "In-game content"
-            ],
-            "note": "Supports dialogue, camera, interaction and scene events."
-          }
-        }
-      ],
-      [
-        "Direction & production",
-        "Although I initially described myself as lead designer, in practice I acted as the project director. I coordinated a team of ten part-time developers, all of whom had other full-time jobs, assigned tasks through HacknPlan and linked each task to the relevant GDD section. Weekly calls were used to solve issues and decisions were validated through playtest feedback rather than intuition alone. My hardest production decision was reducing the number of cases to protect team well-being and preserve the pacing of the final three-hour experience.",
-        {}
-      ],
-      [
-        "Narrative direction",
-        "Two recurring threads guided the overall structure: the red-haired girl and Lilith. They appear only sparingly, but they orient the player through subtle clues and key phrases. Each victim and case reconnects to an original wrongdoing, allowing the game to show multiple forms of violence rather than focusing only on the most obvious ones. For me, interaction matters most when player actions reinforce the emotional and narrative tone of the story.",
-        {}
-      ],
-      [
-        "Results & retrospective",
-        "Necrologium was developed over a year and a half by a part-time team of ten and became the project that helped turn us into a real independent studio. It was later nominated for Best Italian Debut Game at the Italian Video Game Awards 2026. The project taught me how to manage a team, trust collaborators and prototype earlier instead of over-investing in documentation before testing. My proudest achievement remains the rework of the investigative areas: giving the core loop a stronger, clearer purpose.",
+        "Results",
+        [
+          "Released on Steam in September 2025 and nominated for Best Italian Debut Game at the Italian Video Game Awards 2026.",
+          "Recorded approximately two hours of average playtime for an experience designed to last around three hours.",
+          "Player feedback particularly praised the narrative depth, social message and combination of occult themes with autopsy mechanics."
+        ],
         {}
       ]
     ]
@@ -275,7 +316,7 @@ const projects = [
     "title": "Late Train",
     "category": "Video games",
     "type": "Academic prototype",
-    "role": "Game Designer & Technical Designer",
+    "role": "Game Designer & Technical Game Designer",
     "status": "Prototype",
     "symbol": "LT / 02",
     "tint": "#3f6260",
@@ -286,7 +327,7 @@ const projects = [
       "Systems",
       "UX"
     ],
-    "summary": "An experiment in cognitive overload, intentional friction and emotional design.",
+    "summary": "A playable train simulator exploring cognitive overload, intentional friction and emotional design under time pressure.",
     "facts": [
       [
         "Development",
@@ -297,18 +338,26 @@ const projects = [
         "2 people"
       ],
       [
+        "Initial playtest",
+        "30 participants"
+      ],
+      [
+        "Gameplay implementation",
+        "Full ownership"
+      ],
+      [
         "Tools",
-        "Unity / PlayMaker / C#"
+        "Unity / PlayMaker"
       ]
     ],
     "sections": [
       [
-        "Design challenge",
-        "Created during a workshop on eliciting emotions through gameplay, Late Train was inspired by Keep Talking and Nobody Explodes. The aim was to make players commit simple errors under pressure even when they had enough information to succeed."
-      ],
-      [
-        "Design approach",
-        "Players identify railway signals, consult a deliberately cumbersome manual and execute precise command sequences. Similar but distinguishable signals, noisy feedback, red and green flashes and time pressure compete for attention. Using the brakes or accelerator generates heat, adding a cooling task that interrupts the main activity.",
+        "Gameplay & systems design",
+        [
+          "Designed signal-specific command sequences under time pressure, requiring players to read railway signals and consult a deliberately cumbersome manual.",
+          "Designed difficulty progression around signal complexity, making more demanding sequences increasingly frequent as levels advance.",
+          "Combined overheating, audiovisual distractions and time pressure to create cognitive overload and pressure-induced mistakes. Collaborated with the artist on the manual."
+        ],
         {
           "diagram": {
             "label": "COGNITIVE PRESSURE",
@@ -338,12 +387,45 @@ const projects = [
         }
       ],
       [
-        "Technical implementation",
-        "I designed and implemented the entire gameplay system in Unity using PlayMaker, with C# scripts called through the visual scripting workflow. This included interactions, levels, signal spawning and command associations, the manual and game timing."
+        "Technical design & implementation",
+        [
+          "Implemented all gameplay systems in Unity using PlayMaker FSMs, including signal generation, input validation, controls, overheating, timers and difficulty progression.",
+          "Built signal-specific state machines to assign and validate command sequences; the SequenceSignalFast FSM is an example of this implementation."
+        ],
+        {
+          "media": [
+            [
+              "assets/late-train-fsm.png",
+              "Original PlayMaker FSM — SequenceSignalFast: command-sequence logic. Click to inspect the full screenshot."
+            ]
+          ]
+        }
       ],
       [
-        "My impact & validation",
-        "Playtesters appeared overwhelmed but entertained, matching the workshop’s intended emotional response. The project demonstrates how deliberate friction and competing systems can produce an emotional experience. The gameplay video above shows the implemented systems in action."
+        "Playtesting & iteration",
+        [
+          "Tested the initial prototype with a class of 30 participants, identifying insufficient audiovisual pressure as a weakness in the intended experience.",
+          "Increased the intensity and frequency of distracting feedback and refined its timing.",
+          "Validated the intended sense of chaos and pressure in the final playtest through qualitative observation."
+        ],
+        {
+          "diagram": {
+            "label": "PLAYTEST-DRIVEN ITERATION",
+            "after": [
+              "Insufficient pressure",
+              "More intense feedback & refined timing",
+              "Intended chaos observed"
+            ],
+            "note": "Qualitative validation, not a measured improvement percentage."
+          }
+        }
+      ],
+      [
+        "Results",
+        [
+          "Delivered a complete playable prototype in one month with full gameplay implementation ownership, while the other team member handled visuals and co-designed the manual."
+        ],
+        {}
       ]
     ],
     "video": "assets/late-train-gameplay.mp4",
@@ -361,7 +443,7 @@ const projects = [
     "title": "The Day I Lost You",
     "category": "Video games",
     "type": "Global Game Jam 2022",
-    "role": "Game Designer & Technical Designer",
+    "role": "Game Designer & Technical Game Designer",
     "status": "Published prototype",
     "symbol": "DL / 03",
     "tint": "#655e4c",
@@ -373,7 +455,7 @@ const projects = [
       "Narrative",
       "Level Design"
     ],
-    "summary": "Complementary abilities, mirrored environments and a custom interaction tool built for a 48-hour production.",
+    "summary": "A 48-hour narrative puzzle game exploring dementia through two mirrored environments and complementary character abilities.",
     "facts": [
       [
         "Development",
@@ -382,6 +464,10 @@ const projects = [
       [
         "Team",
         "4 people"
+      ],
+      [
+        "Designers implementing",
+        "2"
       ],
       [
         "Engine",
@@ -394,20 +480,11 @@ const projects = [
     ],
     "sections": [
       [
-        "Design challenge",
-        "The game jam theme was duality. We designed a narrative game about memory loss in a mirrored room, with two characters moving in unison and different objects on each side.",
-        {
-          "media": [
-            [
-              "assets/day-mirror.webp",
-              "Original gameplay: the mirrored environment and character interaction."
-            ]
-          ]
-        }
-      ],
-      [
-        "Level & puzzle design",
-        "The child remembers but cannot reach or move certain objects. The elderly man can manipulate the environment but cannot remember. I designed puzzle types through level design, using the asymmetric distribution of objects and complementary abilities to create mutual dependency.",
+        "Narrative & puzzle design",
+        [
+          "Designed the narrative around memory loss and co-designed environmental puzzles with the other designer, exploiting complementary abilities of an elderly man and his younger self.",
+          "Co-implemented puzzles directly in Unity, taking responsibility for most interaction implementation while the artist assembled the environments."
+        ],
         {
           "diagram": {
             "label": "COMPLEMENTARY ABILITIES",
@@ -420,6 +497,10 @@ const projects = [
           },
           "media": [
             [
+              "assets/day-mirror.webp",
+              "Original gameplay: the mirrored environment and character interaction."
+            ],
+            [
               "assets/day-object.webp",
               "An environmental object acts as a memory-related puzzle element."
             ],
@@ -431,29 +512,43 @@ const projects = [
         }
       ],
       [
-        "Technical design",
-        "I designed an interaction tool based on linked objects and event trees. Built by our programmer, it let designers define object categories and configure actions triggered by touching, collecting or interacting with objects. I used it to implement dialogues, movable and collectible objects and puzzle interactions directly in Unity.",
+        "Technical design & implementation",
+        [
+          "Defined the interaction tool requirements with the programmer, enabling designers to configure object actions directly in Unity.",
+          "Designed a mirrored-object workflow: Create Mirrored Copy generates a linked counterpart in the opposite room. Objects share linked positions but can use different models and interaction behaviours.",
+          "Implemented the majority of interactions using configurable components, including pickable objects and environmental actions.",
+          "Enabled parallel work: designers implemented gameplay while the programmer handled the tool, saving and scene transitions."
+        ],
         {
           "diagram": {
-            "label": "LINKED OBJECTS / CONCEPTUAL",
+            "label": "MIRRORED OBJECT SYSTEM / CONCEPTUAL",
             "after": [
-              "Player interaction",
-              "Object event tree",
-              "Linked object / actions",
-              "In-engine result"
-            ]
+              "Pickable object (old man)",
+              "Linked position & interactions",
+              "Mirrored counterpart (child)"
+            ],
+            "note": "Different visual models can represent linked objects in the two rooms."
           },
           "media": [
             [
+              "assets/day-mirrored-tool.png",
+              "Original Unity Inspector: Pickable and Mirror Transform components, including Create Mirrored Copy."
+            ],
+            [
               "assets/day-memory-photo.webp",
-              "An example of contextual dialogue triggered by an object interaction. The original tool itself is not shown."
+              "Example of a contextual dialogue triggered by an object interaction."
             ]
           ]
         }
       ],
       [
-        "My impact",
-        "The tool allowed us to implement and test level design independently while the programmer focused on saves, environment and bug fixes. We completed a playable prototype within 48 hours and published it on itch.io."
+        "Playtesting & results",
+        [
+          "Tested with participants from other Game Jam teams and identified puzzles that needed clearer interaction feedback.",
+          "Refined feedback to improve puzzle readability. The custom tool was essential to implementing the playable experience within 48 hours.",
+          "Published the completed game on itch.io."
+        ],
+        {}
       ]
     ]
   },
@@ -478,7 +573,7 @@ const projects = [
       "Systems",
       "Prototyping"
     ],
-    "summary": "A flexible social card game with three modes and one shared set of components.",
+    "summary": "A social print-and-play card game that uses open-ended rules and illustrated prompts to generate humour between players.",
     "facts": [
       [
         "Development",
@@ -493,18 +588,34 @@ const projects = [
         "3"
       ],
       [
+        "Shared card sets",
+        "1"
+      ],
+      [
+        "Playtest participants",
+        "~40"
+      ],
+      [
         "Format",
         "Print & Play"
       ]
     ],
     "sections": [
       [
-        "Design challenge",
-        "Inspired by the theme Make Me Laugh and the absurdity of wikiHow illustrations, we wanted players to generate humorous situations rather than rely on predefined jokes."
+        "Game & rule design",
+        [
+          "Co-designed all three game modes with the team using one shared card set, accommodating different group sizes and play styles.",
+          "Co-designed scoring and flexible victory conditions, prioritising social interaction and improvisation over competitive performance.",
+          "Created card content through wikiHow research and spontaneous situations experienced during the Game Jam."
+        ],
+        {}
       ],
       [
-        "Rapid prototyping",
-        "I contributed to the card set and creation of all three modes. Starting with one set of cards, we played together, introduced a new rule each round and kept it if it worked. After around ten rounds, we prototyped another mode using the same components.",
+        "Rapid prototyping & iteration",
+        [
+          "Refined initially unsuccessful rules through repeated internal playtests, introducing and discarding mechanics between rounds.",
+          "Developed and tested all three game modes within the same 48-hour jam using shared components."
+        ],
         {
           "diagram": {
             "label": "RAPID RULE ITERATION",
@@ -521,7 +632,10 @@ const projects = [
       ],
       [
         "Emergent humour",
-        "The cards act as prompts rather than rigid mechanical functions. The flexible rules prioritise improvisation and shared laughter over winning, and encourage players to create custom rules. Three modes support different group sizes and styles of play. Find the Tutorial (3–6 players) uses deduction and voting; Wiki Around the Fire (3–6 players) builds an improvised tutorial collaboratively, one step at a time; Memory Laugh (1–3 players) challenges participants to invent titles from pairs of illustrated cards.",
+        [
+          "Find the Tutorial uses deduction and voting for 3–6 players; Wiki Around the Fire builds collaborative tutorials for 3–6 players; Memory Laugh uses paired illustrated prompts for 1–3 players.",
+          "Designed open-ended rules to encourage players to interpret prompts, improvise and create their own variations."
+        ],
         {
           "media": [
             [
@@ -536,8 +650,12 @@ const projects = [
         }
       ],
       [
-        "My impact",
-        "I contributed to card design and iterated game rules through direct playtesting. The final published Print & Play game supports deduction, collaborative storytelling and memory-based improvisation through shared components."
+        "Playtesting & results",
+        [
+          "Playtested with approximately 40 participants during the jam; observed consistent laughter and spontaneous social interactions, matching the intended experience.",
+          "Published the final Print & Play game on itch.io."
+        ],
+        {}
       ]
     ]
   },
@@ -546,7 +664,7 @@ const projects = [
     "title": "Can I Have Some More?",
     "category": "Video games",
     "type": "Academic / Solo prototype",
-    "role": "Game Designer & Solo Developer",
+    "role": "Game Designer & Technical Game Designer",
     "status": "Prototype",
     "symbol": "CM / 05",
     "tint": "#486c55",
@@ -558,7 +676,7 @@ const projects = [
       "Technical",
       "Applied"
     ],
-    "summary": "A casual virtual pet game that uses systemic escalation to explore dependency and loss of control.",
+    "summary": "A mobile pet-care prototype that gradually transforms a familiar casual experience into a disturbing metaphor for addiction.",
     "facts": [
       [
         "Development",
@@ -567,6 +685,14 @@ const projects = [
       [
         "Team",
         "Solo"
+      ],
+      [
+        "Interconnected needs",
+        "3"
+      ],
+      [
+        "Playtest participants",
+        "20"
       ],
       [
         "Tools",
@@ -579,23 +705,20 @@ const projects = [
     ],
     "sections": [
       [
-        "Design challenge",
-        "I wanted to communicate the consequences of substance dependency through a familiar, apparently harmless virtual pet game, rather than explicit explanations. Inspired by We Become What We Behold, I designed the escalation to happen within a short experience."
-      ],
-      [
-        "Systems design",
-        "Players feed, clean, groom and pet a small creature. Hunger is its primary mechanical need. Regular food restores little hunger while special food provides a much larger immediate reward. Repeated use causes the creature to reject normal food, demand more special food and lose hunger more quickly.",
+        "Gameplay & systems design",
+        [
+          "Designed three interconnected needs — cleanliness, hunger and affection — collectively determining the creature’s overall mood.",
+          "Designed incremental addiction values: special food provides an immediate benefit, but repeated use increases dependency, accelerates hunger and leads to rejection of ordinary food.",
+          "Used progression and increasingly demanding interactions to transform an initially comforting pet-care loop into a metaphor for loss of control."
+        ],
         {
           "diagram": {
-            "label": "REINFORCING LOOP",
+            "label": "INTERCONNECTED NEEDS",
             "after": [
-              "Special food",
-              "Immediate reward",
-              "Dependency",
-              "Faster hunger depletion",
-              "Growing demand"
+              "Cleanliness + Hunger + Affection",
+              "Overall mood"
             ],
-            "note": "Increasing demand encourages further use, progressively undermining control."
+            "note": "A parallel incremental addiction system changes the creature’s behaviour over time."
           },
           "media": [
             [
@@ -606,8 +729,11 @@ const projects = [
         }
       ],
       [
-        "Feedback & emotional design",
-        "The creature becomes unhappy as its condition deteriorates. Intrusive mobile notifications extend the pressure outside the active game session. The resulting loss of control is a gameplay metaphor for addiction, not a clinical simulation.",
+        "Technical design & implementation",
+        [
+          "Independently designed and implemented all gameplay systems in Unity using PlayMaker, including statistics, interactions, degeneration and mobile notifications.",
+          "Overcame initial smartphone implementation challenges and delivered a stable, playable mobile build within one month."
+        ],
         {
           "media": [
             [
@@ -622,12 +748,28 @@ const projects = [
         }
       ],
       [
-        "Technical implementation",
-        "I independently designed and developed the complete prototype in one month using Unity and PlayMaker, including interactions, statistics, behavioural logic, balancing, progression and feedback."
+        "Playtesting & iteration",
+        [
+          "Tested with 20 classmates and identified overly rapid degeneration as a barrier to understanding the game’s message.",
+          "Reduced early pressure and rebalanced degeneration rates to allow a more gradual emotional transition."
+        ],
+        {
+          "diagram": {
+            "label": "BALANCING FOR NARRATIVE",
+            "after": [
+              "Rapid degeneration obscures message",
+              "Rebalance degeneration",
+              "More gradual transition"
+            ]
+          }
+        }
       ],
       [
-        "Playtesting & impact",
-        "Players were disturbed by the creature’s unhappiness after its initial euphoria. This qualitative observation aligned with my intended emotional response. The project demonstrates my ability to translate a social theme into a playable system and implement it independently."
+        "Results",
+        [
+          "Delivered a functional solo mobile prototype in one month, demonstrating how interconnected systems, balancing and feedback can communicate a narrative theme."
+        ],
+        {}
       ]
     ]
   },
@@ -666,11 +808,17 @@ const projects = [
     "sections": [
       [
         "Professional growth",
-        "I joined as an Intern Game Designer supporting lead designers. After six months I was promoted to Game Designer, taking full design ownership of individual client projects. Over approximately two years I contributed to 15 projects, both as sole designer and within design teams."
+        [
+          "Promoted from intern to Game Designer after six months, taking full design ownership of individual client projects.",
+          "Contributed to 15 applied game design projects over approximately two years, both independently and within design teams."
+        ]
       ],
       [
         "Design methodology",
-        "I researched the subject, identified its key learning concepts and studied the target audience. I adapted established mechanics into puzzles and interactive experiences, then explained my design decisions to clients and stakeholders outside the game industry.",
+        [
+          "Researched educational topics and target audiences, adapting established mechanics into puzzles and interactive experiences.",
+          "Presented design decisions to clients and stakeholders outside the game industry."
+        ],
         {
           "diagram": {
             "label": "CLIENT BRIEF TO EXPERIENCE",
@@ -687,11 +835,16 @@ const projects = [
       ],
       [
         "Cross-disciplinary collaboration",
-        "I worked with artists, set designers, other designers and programmers on physical and digital projects. I developed paper prototypes when needed and organised internal playtests and external sessions with schools and project partners, including European projects."
+        [
+          "Collaborated with artists, set designers, designers and programmers across physical and digital productions.",
+          "Created paper prototypes and organised internal and external playtests with schools and project partners."
+        ]
       ],
       [
         "Selected work",
-        "Two examples of my design work: mobile wireframes for EcoAgeing and a physical communication device designed for Xkè. These are original design-stage mockups, not photographs of finished products.",
+        [
+          "Selected design-stage examples: EcoAgeing mobile wireframes and a physical communication device designed for Xkè."
+        ],
         {
           "media": [
             [
@@ -721,7 +874,7 @@ const projects = [
     "id": "ecoageing",
     "title": "EcoAgeing",
     "image": "assets/eco-cover.webp",
-    "role": "Game Designer — Full Design Ownership",
+    "role": "Game Designer & UX Designer",
     "category": "Applied design",
     "type": "European educational project",
     "status": "Professional project",
@@ -732,41 +885,37 @@ const projects = [
       "Systems",
       "UX"
     ],
-    "summary": "Gamification and audience-centred mobile UX for older adults.",
+    "summary": "An educational mobile application designed to encourage sustainable habits among older adults through accessible interactions and gamification.",
     "facts": [
       [
+        "Development",
+        "6 months"
+      ],
+      [
         "Target",
-        "60–75 years"
+        "Older adults (60–75)"
+      ],
+      [
+        "Functional design",
+        "Full ownership"
+      ],
+      [
+        "Tools",
+        "Figma / Canva / Google Sheets"
       ],
       [
         "Platform",
-        "Mobile"
-      ],
-      [
-        "Ownership",
-        "Full application design"
+        "Google Play"
       ]
     ],
     "sections": [
       [
-        "Design challenge",
-        "I designed the entire application to raise environmental awareness among older adults. Before designing the interface, I analysed applications used by older people and tested with the target audience. I was responsible for the gameplay systems, user flows and wireframes.",
-        {
-          "media": [
-            [
-              "assets/eco-home.webp",
-              "Daily quiz available — original home-screen wireframe (GDD, p. 8)."
-            ],
-            [
-              "assets/eco-quiz.webp",
-              "Quiz interaction — original wireframe (GDD, p. 13)."
-            ]
-          ]
-        }
-      ],
-      [
-        "Gamification & engagement",
-        "Inspired by Duolingo, I designed rewards, streaks and score multipliers to encourage daily participation. Correct answers earn leaves, while missed days reduce the score and can remove bonuses. The loss increases over time, giving consistent participants a way to improve their ranking.",
+        "Game design & gamification",
+        [
+          "Owned the entire functional design, defining the app’s features, user flows and gamification systems.",
+          "Designed and balanced scoring, leaderboards, multipliers and reward values using Google Sheets; daily activity and streaks influence rewards and ranking.",
+          "Adapted quiz and learning guidelines into mobile activities, using category-based badges and an initial competency assessment. Completion time does not affect rewards."
+        ],
         {
           "diagram": {
             "label": "CONSISTENCY-BASED ENGAGEMENT",
@@ -791,14 +940,22 @@ const projects = [
         }
       ],
       [
-        "Learning design",
-        "I adapted quiz and game guidelines supplied by project partners into accessible mobile activities. The design includes an initial competency assessment and learning quizzes; badges evolve based on correct answers in each subject category. Completion time is informational and does not affect rewards."
-      ],
-      [
-        "UX iteration",
-        "Playtests identified difficulties with leaderboard navigation and comprehension of multipliers. I looked at media familiar to the target audience and prioritised familiar interaction patterns over contemporary visual conventions. The GDD specifies large, legible text, no overlapping elements or pop-ups, and audio accompanying text. Design should adapt to its audience, not the other way around.",
+        "UX & accessibility",
+        [
+          "Designed all wireframes and user flows using Figma and Canva.",
+          "Adapted the interface for older adults with larger elements, clear buttons and straightforward navigation, avoiding gesture-dependent controls and intrusive pop-ups.",
+          "Used target-audience feedback to refine leaderboard navigation and multiplier comprehension."
+        ],
         {
           "media": [
+            [
+              "assets/eco-home.webp",
+              "Daily quiz available — original home-screen wireframe (GDD, p. 8)."
+            ],
+            [
+              "assets/eco-quiz.webp",
+              "Quiz interaction — original wireframe (GDD, p. 13)."
+            ],
             [
               "assets/eco-profile.webp",
               "Progress summary and leaderboard entry (GDD, p. 17)."
@@ -811,14 +968,26 @@ const projects = [
         }
       ],
       [
-        "My impact",
-        "Full application design, audience research, reward systems, mobile learning adaptation, wireframes and usability iteration. The wireframes shown are design documentation, not final app screenshots. No quantified learning or retention outcomes are claimed."
+        "Development & quality assurance",
+        [
+          "Provided detailed design documentation to an external programming team, translating functional and UX requirements into implementable specifications.",
+          "Tested every new build and provided targeted feedback on functionality, usability and alignment with the design throughout the six-month cycle."
+        ],
+        {}
+      ],
+      [
+        "Results",
+        [
+          "Delivered a mobile application available on Google Play, with full design ownership from initial wireframes through build review.",
+          "The visuals shown are original design-stage wireframes; no quantified learning or retention outcomes are claimed."
+        ],
+        {}
       ]
     ],
     "links": [
       [
         "VIEW ON GOOGLE PLAY",
-        "https://play.google.com/store/apps/details?id=com.ecoaging"
+        "https://play.google.com/store/apps/details?id=com.ecoaging&hl=it"
       ],
       [
         "EUROPEAN PROJECT",
@@ -830,7 +999,7 @@ const projects = [
     "id": "xke",
     "title": "Xkè — Escape Experiences",
     "image": "assets/xke-cover.webp",
-    "role": "Game Designer — Full Design Ownership",
+    "role": "Game Designer & Puzzle Designer",
     "category": "Applied design",
     "type": "Educational escape rooms & boxes",
     "status": "Professional project",
@@ -842,49 +1011,66 @@ const projects = [
       "Prototyping",
       "Leadership"
     ],
-    "summary": "Four educational experiences turning environmental concepts into physical and cooperative puzzles.",
+    "summary": "Four educational escape experiences translating complex environmental topics into physical gameplay for middle and high school students.",
     "facts": [
+      [
+        "Production",
+        "8 months"
+      ],
       [
         "Experiences",
         "4"
       ],
       [
-        "Target",
-        "11–14 years"
-      ],
-      [
-        "Duration",
-        "45 min + debrief"
+        "Puzzles designed",
+        "16"
       ],
       [
         "Format",
         "2 rooms / 2 boxes"
+      ],
+      [
+        "Audience",
+        "Middle & high school"
+      ],
+      [
+        "Reach",
+        "Hundreds of students"
       ]
     ],
     "sections": [
       [
-        "Project overview",
-        "I was responsible for all four experiences, from concept and client presentations to narrative, puzzles and construction supervision. Each experience tackles a different environmental challenge in mountain ecosystems."
+        "Game & puzzle design",
+        [
+          "Owned the design of all four escape experiences, creating 16 puzzles and defining narrative, gameplay and interactive materials.",
+          "Researched educational topics and adapted familiar game mechanics to communicate complex environmental concepts to younger audiences."
+        ],
+        {}
       ],
       [
-        "Physical interaction design",
-        "I adapted familiar mechanics to educational objectives, designed physical interactions, and built paper prototypes when necessary. I collaborated with set designers to test materials and construction feasibility before production. Difficulty and duration were refined through playtesting.",
+        "Prototyping & iteration",
+        [
+          "Created paper prototypes for each experience before physical production, collaborating with artists and scriptwriters.",
+          "Refined puzzle types, instructions and materials after playtests revealed comprehension issues."
+        ],
         {
           "diagram": {
-            "label": "PHYSICAL PRODUCTION PIPELINE",
+            "label": "EDUCATIONAL DESIGN WORKFLOW",
             "after": [
-              "Adapt mechanic",
+              "Topic research",
+              "Familiar mechanics",
               "Paper prototype",
-              "Physical prototype",
-              "Playtest",
-              "Refine & construct"
+              "Playtest & iterate",
+              "Physical production"
             ]
           }
         }
       ],
       [
         "01 / Snow or No Snow?",
-        "Two separated groups explore the effects of climate change on mountain tourism. I structured progression so that solving puzzles unlocks increasingly effective communication methods: a telegraph, then walkie-talkies, before the groups reunite. Communication is both a reward and a gameplay mechanic.",
+        [
+          "Designed progression for two separated groups investigating climate change and mountain tourism. Solved puzzles unlock improved communication methods — telegraph, then walkie-talkies — before the groups reunite."
+        ],
         {
           "media": [
             [
@@ -896,7 +1082,9 @@ const projects = [
       ],
       [
         "02 / Waste or Resources?",
-        "The experience explores waste, recycling and pollution. In one activity, players use UV analysers to investigate microplastic contamination across physical ecosystem dioramas. Another puzzle originally required assembling equipment for a grappling-hook interaction, but we changed it because the initial complexity was unsuitable for the age group.",
+        [
+          "Designed waste and pollution puzzles, including UV analysis of microplastic contamination across ecosystem dioramas. Simplified an equipment-assembly interaction after its initial complexity proved unsuitable for the audience."
+        ],
         {
           "media": [
             [
@@ -908,7 +1096,9 @@ const projects = [
       ],
       [
         "03 / A Crowded Mountain",
-        "The escape box explores the impact of uncontrolled mountain tourism. Players use a physical board and coloured threads representing transport options to plan journeys that account for passenger capacity and environmental impact. A tablet supports the activity and provides feedback.",
+        [
+          "Designed a physical route-planning puzzle using a board and coloured threads to represent transport choices, capacity and environmental impact, supported by tablet feedback."
+        ],
         {
           "media": [
             [
@@ -924,7 +1114,9 @@ const projects = [
       ],
       [
         "04 / An Avoidable Disaster?",
-        "To explore hydrogeological risk, players combine physical materials and tablet-based interactions. A domino-style model illustrates the role of vegetation in soil stability, while a simulated surveying activity introduces tools such as the georadar. The design turns scientific concepts into observable interactions.",
+        [
+          "Designed interactions combining physical materials and tablet feedback to explain hydrogeological risk, including a domino-style terrain model and simulated surveying tools."
+        ],
         {
           "media": [
             [
@@ -939,8 +1131,12 @@ const projects = [
         }
       ],
       [
-        "My impact",
-        "Full design ownership of four experiences: concept, client communication, puzzle design, physical prototyping, cooperative progression, difficulty iteration and construction supervision. All visuals are selected design-stage mockups; full solutions and client documents are not reproduced."
+        "Results",
+        [
+          "Delivered four experiences over eight months, currently playable at Xkè’s educational laboratories in Turin and used by hundreds of students.",
+          "The visuals are selected design-stage mockups, not complete puzzle solutions."
+        ],
+        {}
       ]
     ]
   },
@@ -948,7 +1144,7 @@ const projects = [
     "id": "il-clima-cambia",
     "title": "The Mountain in Our Hands",
     "image": "assets/mountain-cover.png",
-    "role": "Game Designer & Project Manager",
+    "role": "Lead Game Designer & Project Manager",
     "category": "Applied design",
     "type": "Bob’s Cult Studio / Client project",
     "status": "Delivered",
@@ -959,29 +1155,41 @@ const projects = [
       "Puzzle",
       "Leadership"
     ],
-    "summary": "A fully analogue Alpine escape box, designed around tactile interactions and budget constraints.",
+    "summary": "A fully analogue educational escape box exploring global warming and its consequences for Alpine environments.",
     "facts": [
       [
-        "Gameplay",
-        "60 min + debrief"
+        "Production",
+        "2 months"
       ],
       [
-        "Players",
-        "4–6"
+        "Puzzles designed",
+        "4"
+      ],
+      [
+        "Game design",
+        "Full ownership"
       ],
       [
         "Format",
         "Fully analogue"
       ],
       [
+        "Gameplay",
+        "60 min + debrief"
+      ],
+      [
         "Status",
-        "Delivered"
+        "Delivered / in use"
       ]
     ],
     "sections": [
       [
-        "Project overview",
-        "Developed by Bob’s Cult Studio for Escape4Change, the experience explores climate change in the Italian-French Alpine region. I owned the entire game design, defined financial aspects and supervised the graphic asset production carried out by our studio. Players first examine changes to their environment, then explore practical solutions and choose an environmental action to discuss during debriefing.",
+        "Game & puzzle design",
+        [
+          "Owned the complete game design, translating client requirements into four puzzles with narrative, mechanics and interactive materials.",
+          "Designed an analogue experience using tactile interactions, magnets, wood and simple components to meet budget and construction constraints.",
+          "Structured the experience around environmental changes, causes, practical solutions and a closing debrief."
+        ],
         {
           "diagram": {
             "label": "EXPERIENCE ARC",
@@ -996,22 +1204,33 @@ const projects = [
         }
       ],
       [
-        "Designing within constraints",
-        "The client budget ruled out electronics and excessively complex physical mechanisms. I designed a fully analogue experience using magnets, physical manipulation, deduction and simple components.",
+        "Production & collaboration",
+        [
+          "Managed the design process within a strict two-month deadline, collaborating with a Bob’s Cult Studio artist and a scriptwriter.",
+          "Moved completed puzzle designs directly into art production while developing the next puzzle, allowing design and art work to proceed in parallel.",
+          "Coordinated graphic asset production through HacknPlan and reviewed its alignment with the game design."
+        ],
+        {
+          "diagram": {
+            "label": "PARALLEL DESIGN & ART WORKFLOW",
+            "after": [
+              "Design puzzle 1",
+              "Art starts puzzle 1 / Design puzzle 2",
+              "Repeat for remaining puzzles",
+              "Delivery"
+            ],
+            "note": "Conceptual workflow, not a measured production schedule."
+          }
+        }
+      ],
+      [
+        "Playtesting & results",
+        [
+          "Identified comprehension issues during playtests and refined puzzles before delivery.",
+          "Delivered the escape box within two months; the experience is currently in use.",
+          "Received positive client feedback, leading to opportunities for further collaborations."
+        ],
         {}
-      ],
-      [
-        "Material-driven design",
-        "Wood was chosen as the primary construction material to reinforce the Alpine theme. I designed the physical interactions to feel coherent and satisfying to handle. Graphic components such as cards, maps and bilingual reference material complement the tactile experience.",
-        {}
-      ],
-      [
-        "Production management",
-        "I defined the financial aspects and organised production through our established HacknPlan workflow, coordinating the creation of graphic assets and ensuring alignment with the game design."
-      ],
-      [
-        "Results & impact",
-        "The project was completed and delivered to the project partners, receiving highly positive feedback and leading to further ongoing collaborations."
       ]
     ]
   }
